@@ -2,16 +2,18 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
-package etapa3;
+package view;
 
 /**
  *
  * @author jalapc
  */
+import dao.UsuarioDAO;
 import java.awt.*;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import javax.swing.*;
+import model.Usuario;
 
 public class TelaLogin extends JFrame {
 
@@ -120,14 +122,30 @@ public class TelaLogin extends JFrame {
         linkRecuperar.setCursor(new Cursor(Cursor.HAND_CURSOR));
 
         btnLogin.addActionListener(e -> {
+
             String email = txtEmail.getText();
             String senha = new String(txtSenha.getPassword());
 
             if (email.isEmpty() || senha.isEmpty()) {
+
                 JOptionPane.showMessageDialog(this, "Preencha todos os campos.");
+
             } else {
-                new TelaPerfil().setVisible(true);
-                TelaLogin.this.dispose();
+
+                UsuarioDAO dao = new UsuarioDAO();
+
+                Usuario usuario = dao.login(email, senha);
+
+                if (usuario != null) {
+
+                    new TelaPerfil(usuario).setVisible(true);
+                    TelaLogin.this.dispose();
+
+                } else {
+
+                    JOptionPane.showMessageDialog(this, "Email ou senha inválidos.");
+
+                }
             }
         });
 

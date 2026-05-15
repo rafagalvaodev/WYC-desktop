@@ -2,7 +2,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
-package etapa3;
+package view;
 
 /**
  *
@@ -12,10 +12,13 @@ import java.awt.*;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import javax.swing.*;
+import model.Usuario;
 
 public class TelaPerfil extends JFrame {
+    
+    private Usuario usuarioLogado;
 
-    public TelaPerfil() {
+    public TelaPerfil(Usuario usuarioLogado) {
         setTitle("WYC - Perfil");
         setSize(900, 600);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
@@ -83,7 +86,7 @@ public class TelaPerfil extends JFrame {
         titulo.setFont(new Font("Arial", Font.BOLD, 24));
         titulo.setBounds(130, 40, 200, 30);
 
-        JLabel nome = new JLabel("Nome aqui");
+        JLabel nome = new JLabel(usuarioLogado.getNome());
         nome.setForeground(Color.WHITE);
         nome.setFont(new Font("Arial", Font.BOLD, 13));
         nome.setBounds(130, 75, 150, 20);
@@ -106,19 +109,19 @@ public class TelaPerfil extends JFrame {
         JLabel lblNome = new JLabel("Nome");
         lblNome.setBounds(45, 260, 120, 20);
 
-        JTextField txtNome = new JTextField("Nome aqui");
+        JTextField txtNome = new JTextField(usuarioLogado.getNome());
         txtNome.setBounds(45, 285, 150, 30);
 
         JLabel lblEmail = new JLabel("Email");
         lblEmail.setBounds(220, 260, 120, 20);
 
-        JTextField txtEmail = new JTextField("Email aqui");
+        JTextField txtEmail = new JTextField(usuarioLogado.getEmail());
         txtEmail.setBounds(220, 285, 150, 30);
 
         JLabel lblCargo = new JLabel("Cargo");
         lblCargo.setBounds(395, 260, 120, 20);
 
-        JTextField txtCargo = new JTextField("Paciente");
+        JTextField txtCargo = new JTextField(usuarioLogado.getCargo());
         txtCargo.setBounds(395, 285, 120, 30);
 
         card.add(topo);

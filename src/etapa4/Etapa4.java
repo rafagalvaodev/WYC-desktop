@@ -2,23 +2,21 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Main.java to edit this template
  */
-package etapa3;
+package etapa4;
 
-import javax.swing.SwingUtilities;
+import view.TelaInicial;
 
 /**
  *
  * @author jalapc
  */
-public class Etapa3 {
+public class Etapa4 {
 
     /**
      * @param args the command line arguments
      */
     public static void main(String[] args) {
-       SwingUtilities.invokeLater(() -> {
-            new TelaRecuperacao().setVisible(true);
-        });
+       new TelaInicial().setVisible(true);
     }
     
 }
