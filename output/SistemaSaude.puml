@@ -1,0 +1,84 @@
+@startuml
+skinparam classAttributeIconSize 0
+hide circle
+
+class SistemaSaude {
+  +{static} main(args: String[]): void
+}
+
+class Paciente {
+  -nome: String
+  -cpf: String
+  -idade: int
+  -telefone: String
+  --
+  +Paciente()
+  +Paciente(nome: String, cpf: String, idade: int, telefone: String)
+  +getNome(): String
+  +setNome(nome: String): void
+  +getCpf(): String
+  +setCpf(cpf: String): void
+  +getIdade(): int
+  +setIdade(idade: int): void
+  +getTelefone(): String
+  +setTelefone(telefone: String): void
+}
+
+class Doutor {
+  -nome: String
+  -especialidade: String
+  -registroProfissional: String
+  --
+  +Doutor()
+  +Doutor(nome: String, especialidade: String, registroProfissional: String)
+  +getNome(): String
+  +setNome(nome: String): void
+  +getEspecialidade(): String
+  +setEspecialidade(especialidade: String): void
+  +getRegistroProfissional(): String
+  +setRegistroProfissional(registroProfissional: String): void
+}
+
+class Consulta {
+  -paciente: Paciente
+  -doutor: Doutor
+  -data: String
+  -horario: String
+  -status: String
+  --
+  +Consulta()
+  +Consulta(paciente: Paciente, doutor: Doutor, data: String, horario: String, status: String)
+  +getPaciente(): Paciente
+  +setPaciente(paciente: Paciente): void
+  +getDoutor(): Doutor
+  +setDoutor(doutor: Doutor): void
+  +getData(): String
+  +setData(data: String): void
+  +getHorario(): String
+  +setHorario(horario: String): void
+  +getStatus(): String
+  +setStatus(status: String): void
+}
+
+class Prontuario {
+  -consulta: Consulta
+  -observacao: String
+  -diagnostico: String
+  -prescricao: String
+  --
+  +Prontuario()
+  +Prontuario(consulta: Consulta, observacao: String, diagnostico: String, prescricao: String)
+  +getConsulta(): Consulta
+  +setConsulta(consulta: Consulta): void
+  +getObservacao(): String
+  +setObservacao(observacao: String): void
+  +getDiagnostico(): String
+  +setDiagnostico(diagnostico: String): void
+  +getPrescricao(): String
+  +setPrescricao(prescricao: String): void
+}
+
+Consulta *-- Paciente
+Consulta *-- Doutor
+Prontuario *-- Consulta
+@enduml

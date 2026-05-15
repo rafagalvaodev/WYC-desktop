@@ -2,14 +2,13 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
-package model;
+package com.imposto.sistemasaude;
 
 /**
  *
  * @author jalapc
  */
 public class Doutor {
-    private int id;
     private String nome;
     private String especialidade;
     private String registroProfissional;
@@ -17,20 +16,12 @@ public class Doutor {
     public Doutor() {
     }
     
-    public Doutor(int id, String nome, String especialidade, String registroProfissional) {
-        this.id = id;
+    public Doutor(String nome, String especialidade, String registroProfissional) {
         this.nome = nome;
         this.especialidade = especialidade;
         this.registroProfissional = registroProfissional;
     }
 
-    public int getId() {
-        return id;
-    }
-
-    public void setId(int id) {
-        this.id = id;
-    }
 
     public String getNome() {
         return nome;

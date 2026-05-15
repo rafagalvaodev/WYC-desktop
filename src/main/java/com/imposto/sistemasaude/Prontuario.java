@@ -2,14 +2,13 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
-package model;
+package com.imposto.sistemasaude;
 
 /**
  *
  * @author jalapc
  */
 public class Prontuario {
-    private int id;
     private Consulta consulta;
     private String observacao;
     private String diagnostico;
@@ -18,20 +17,11 @@ public class Prontuario {
     public Prontuario() {
     }
 
-    public Prontuario(int id, Consulta consulta, String observacao, String diagnostico, String prescricao) {
-        this.id = id;
+    public Prontuario(Consulta consulta, String observacao, String diagnostico, String prescricao) {
         this.consulta = consulta;
         this.observacao = observacao;
         this.diagnostico = diagnostico;
         this.prescricao = prescricao;
-    }
-
-    public int getId() {
-        return id;
-    }
-
-    public void setId(int id) {
-        this.id = id;
     }
 
     public Consulta getConsulta() {
@@ -65,5 +55,6 @@ public class Prontuario {
     public void setPrescricao(String prescricao) {
         this.prescricao = prescricao;
     }
-
+    
+    
 }

@@ -2,14 +2,13 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
-package model;
+package com.imposto.sistemasaude;
 
 /**
  *
  * @author jalapc
  */
 public class Consulta {
-    private int id;
     private Paciente paciente;
     private Doutor doutor;
     private String data;
@@ -19,8 +18,7 @@ public class Consulta {
     public Consulta() {
     }
 
-    public Consulta(int id, Paciente paciente, Doutor doutor, String data, String horario, String status) {
-        this.id = id;
+    public Consulta(Paciente paciente, Doutor doutor, String data, String horario, String status) {
         this.paciente = paciente;
         this.doutor = doutor;
         this.data = data;
@@ -28,14 +26,6 @@ public class Consulta {
         this.status = status;
     }
 
-    public int getId() {
-        return id;
-    }
-
-    public void setId(int id) {
-        this.id = id;
-    }
-    
     public Paciente getPaciente() {
         return paciente;
     }

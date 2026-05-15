@@ -2,13 +2,13 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
-package model;
+package com.imposto.sistemasaude;
+
 /**
  *
  * @author jalapc
  */
 public class Paciente {
-    private int id;
     private String nome;
     private String cpf;
     private int idade;
@@ -18,20 +18,11 @@ public class Paciente {
     }
        
 
-    public Paciente(int id, String nome, String cpf, int idade, String telefone) {
-        this.id = id;
+    public Paciente(String nome, String cpf, int idade, String telefone) {
         this.nome = nome;
         this.cpf = cpf;
         this.idade = idade;
         this.telefone = telefone;
-    }
-
-    public int getId() {
-        return id;
-    }
-
-    public void setId(int id) {
-        this.id = id;
     }
 
     public String getNome() {
@@ -65,5 +56,7 @@ public class Paciente {
     public void setTelefone(String telefone) {
         this.telefone = telefone;
     }
-
+    
+    
+    
 }
